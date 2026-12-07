@@ -154,8 +154,8 @@
 
   <rect x="344" y="276" width="264" height="50" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.1"/>
   <text x="354" y="293" class="f micro-b" fill="#92400E">Zero-Parser Safety Net (Auto-Escalate):</text>
-  <text x="354" y="308" class="f micro" fill="#78350F">If MA returns EXECUTION_SKIPPED (&gt;5 imgs</text>
-  <text x="354" y="320" class="f micro" fill="#78350F">or &gt;65k tok; $0 MA tok) → routes to Doc AI!</text>
+  <text x="354" y="308" class="f micro" fill="#78350F">If MA skips (&gt;5 imgs / dense XLSX; $0 MA</text>
+  <text x="354" y="320" class="f micro" fill="#78350F">tokens) → auto-routes to Doc AI OCR/Layout!</text>
 
   <!-- Escalation arrow from 2A to 2B -->
   <line x1="476" y1="338" x2="476" y2="360" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#a-amber)"/>
@@ -179,16 +179,16 @@
   <text x="354" y="549" class="f micro" fill="#78350F">• Google SLA · VPC-SC · CMEK · $1.50 / 1k pages</text>
   <text x="354" y="562" class="f micro" fill="#78350F">• Encrypted PDF → 403 · &gt; 30p → 503 Async Batch</text>
 
-  <!-- Card 2C: Optional Layout Parser for >4 MB Office -->
+  <!-- Card 2C: Optional Layout Parser for Office -->
   <rect x="330" y="598" width="292" height="146" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
   <rect x="330" y="598" width="292" height="26" rx="8" fill="#2563EB"/>
   <rect x="330" y="612" width="292" height="12" fill="#2563EB"/>
-  <text x="476" y="615.5" text-anchor="middle" class="f card-hdr">Path B2: Optional Layout Parser (Office)</text>
+  <text x="476" y="615.5" text-anchor="middle" class="f card-hdr">Path B2: Layout Parser (Office / XLSX)</text>
 
   <text x="344" y="643" class="f body-b" fill="#1E40AF">Processor: LAYOUT_PARSER_PROCESSOR</text>
-  <text x="344" y="661" class="f micro">• Required ONLY for &gt; 4 MB DOCX/XLSX/PPTX</text>
-  <text x="344" y="675" class="f micro">  (≤ 4 MB Office files already pass Path A at $0).</text>
-  <text x="344" y="692" class="f micro">• Flattens text, lists &amp; table rows (Col1 | Col2).</text>
+  <text x="344" y="661" class="f micro">• Handles &gt; 4 MB DOCX/XLSX/PPTX AND dense</text>
+  <text x="344" y="675" class="f micro">  ≤ 4 MB Excel workbooks skipped by Path A.</text>
+  <text x="344" y="692" class="f micro">• Flattens sheets, lists &amp; rows (Col1 | Col2).</text>
   <text x="344" y="709" class="f micro">• Online sync cap: ≤ 15 pages · $10 / 1k pages.</text>
   <text x="344" y="726" class="f micro-b" fill="#991B1B">• Unconfigured? Fails closed cleanly (HTTP 503).</text>
 
