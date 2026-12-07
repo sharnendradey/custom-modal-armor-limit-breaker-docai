@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.zip
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*credentials*.json
+LIVE_E2E_RESULTS.md
+*.json
+!sample_*.json

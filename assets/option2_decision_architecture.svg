@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #1F2937; }
+      .title-white { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.2px; }
+      .sub { font-size: 11px; font-weight: 500; fill: #4B5563; }
+      .sub-bold { font-size: 11px; font-weight: 700; fill: #1F2937; }
+      .pill { font-size: 10.5px; font-weight: 700; }
+      .small { font-size: 10px; font-weight: 500; fill: #4B5563; }
+    </style>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#C5221F"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp White Background -->
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+
+  <!-- ═══ ROW 1: INCOMING CLIENT & APIGEE PROXY ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="22" width="420" height="72" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+    <text x="254" y="47" text-anchor="middle" class="font title">1. Incoming Banking Payload (≤ 10 MB Inline)</text>
+    <text x="254" y="66" text-anchor="middle" class="font sub">Text · CSV · PDF · DOCX · XLSX · PPTX · Images (JPEG/PNG/BMP)</text>
+    <text x="254" y="82" text-anchor="middle" class="font small">&gt; 10 MB or &gt; 30p docs route via Async GCS Signed URL → Doc AI Batch</text>
+  </g>
+
+  <line x1="464" y1="58" x2="564" y2="58" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <rect x="484" y="42" width="58" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="513" y="55.5" text-anchor="middle" class="font pill" fill="#334155">HTTPS</text>
+
+  <g filter="url(#shadow)">
+    <rect x="572" y="22" width="584" height="72" rx="10" fill="#EFF6FF" stroke="#1A73E8" stroke-width="1.8"/>
+    <text x="864" y="47" text-anchor="middle" class="font title" fill="#174EA6">2. Apigee X Proxy — ServiceCallout (≤ 10 MB Inline Cap)</text>
+    <text x="864" y="66" text-anchor="middle" class="font sub">Native binary passthrough · Google OIDC Auth · PSC / VPC-SC · 25–30 s Timeout</text>
+    <text x="864" y="82" text-anchor="middle" class="font small">Zero-JS verdict check via flat X-Armor-* headers (Cloud Run 22 s internal budget)</text>
+  </g>
+
+  <!-- Arrow from Apigee into Pre-Flight Diamond -->
+  <path d="M 864 94 L 864 114 L 580 114 L 580 124" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- ═══ ROW 2: PRE-FLIGHT GATE DIAMOND (PURE STDLIB) ═══ -->
+  <g filter="url(#shadow)">
+    <polygon points="580,128 790,180 580,232 370,180" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+    <text x="580" y="167" text-anchor="middle" class="font title">Pre-Flight Gate (&lt; 5 ms)</text>
+    <text x="580" y="185" text-anchor="middle" class="font sub">Pure stdlib · Magic-byte + OOXML zip guard</text>
+    <text x="580" y="201" text-anchor="middle" class="font sub-bold" fill="#174EA6">≤ 4 MB &amp; Native Model Armor Format?</text>
+  </g>
+
+  <!-- Left Branch (YES -> Path A Fast Path) -->
+  <path d="M 370 180 L 245 180 L 245 276" fill="none" stroke="#1E8E3E" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="218" y="167" width="136" height="24" rx="12" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.3"/>
+  <text x="286" y="183" text-anchor="middle" class="font pill" fill="#137333">YES (≤ 4 MB Native)</text>
+
+  <!-- Right Branch (NO -> Visual Guard Check -> Path B Doc AI) -->
+  <path d="M 790 180 L 912 180 L 912 238" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="802" y="167" width="220" height="24" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="912" y="183" text-anchor="middle" class="font pill" fill="#B45309">NO (&gt; 4 MB or &gt; 58k tok / 256 URL)</text>
+
+  <!-- ═══ ROW 3 LEFT: PATH A — DIRECT MODEL ARMOR FAST PATH ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="284" width="402" height="172" rx="10" fill="#F0FDF4" stroke="#1E8E3E" stroke-width="2"/>
+    <path d="M 44 294 Q 44 284 54 284 L 436 284 Q 446 284 446 294 L 446 318 L 44 318 Z" fill="#1E8E3E"/>
+    <text x="245" y="305" text-anchor="middle" class="font title-white">PATH A — DIRECT MODEL ARMOR FAST PATH</text>
+
+    <text x="64" y="340" class="font sub-bold" fill="#14532D">Zero Document AI Calls · Single Managed API Call</text>
+    <text x="64" y="361" class="font sub">• Sends ≤ 4 MB Text, CSV, PDF, Office, or JPEG/PNG/BMP</text>
+    <text x="64" y="378" class="font sub">  directly to Model Armor Multimodal Template (US / EU)</text>
+    <text x="64" y="399" class="font sub">• Full Visual Scan + Built-in OCR + PI / SDP / RAI / URLs</text>
+    <text x="64" y="419" class="font sub">• Lowest latency: ~0.2 – 1.2 s · $0 extra extraction cost</text>
+    <text x="64" y="440" class="font sub-bold" fill="#B45309">• Zero-Parser Safety Net: Auto-escalates on EXECUTION_SKIPPED</text>
+  </g>
+
+  <!-- Dashed Escalation Arrow from Path A to Path B -->
+  <path d="M 446 376 L 560 376" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-amber)"/>
+  <rect x="450" y="336" width="108" height="34" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="504" y="350.5" text-anchor="middle" class="font pill" fill="#B45309" style="font-size:9px;">EXECUTION_SKIPPED</text>
+  <text x="504" y="363.5" text-anchor="middle" class="font small" fill="#92400E" style="font-size:8.8px;">&gt;5 imgs · $0 MA tok</text>
+
+  <!-- ═══ ROW 3 RIGHT TOP: VISUAL SAFETY GUARD PILL (TRAP #1) ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="244" width="588" height="44" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="582" y="263" class="font sub-bold" fill="#991B1B">Standalone Image Visual Guard (Fail-Closed):</text>
+    <text x="850" y="263" class="font sub" fill="#7F1D1D">&gt; 4 MB or WebP/GIF/TIFF → HTTP 413 / 415</text>
+    <text x="582" y="279" class="font small" fill="#7F1D1D">Document AI OCR scans text only; standalone images stay ≤ 4 MB JPEG/PNG/BMP for Model Armor Visual + OCR.</text>
+  </g>
+  <line x1="862" y1="288" x2="862" y2="306" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- ═══ ROW 3 RIGHT MAIN: PATH B — GOOGLE-MANAGED DOCUMENT AI PIPELINE ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="312" width="588" height="144" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <path d="M 568 322 Q 568 312 578 312 L 1146 312 Q 1156 312 1156 322 L 1156 346 L 568 346 Z" fill="#D97706"/>
+    <text x="862" y="333" text-anchor="middle" class="font title-white">PATH B — GOOGLE-MANAGED DOCUMENT AI (ZERO OSS PARSERS)</text>
+
+    <text x="584" y="367" class="font sub-bold" fill="#92400E">• PDFs (&gt; 4 MB or Path-A Skipped):</text>
+    <text x="790" y="367" class="font sub">Enterprise Document OCR (imagelessMode ≤ 30p sync)</text>
+    <text x="594" y="383" class="font small">enableNativePdfParsing=true merges digital PDF text + embedded-image/scanned OCR ($1.50/1k p)</text>
+
+    <text x="584" y="404" class="font sub-bold" fill="#92400E">• Office (&gt; 4 MB DOCX/XLSX/PPTX):</text>
+    <text x="798" y="404" class="font sub">Optional Document AI Layout Parser (≤ 15p sync · $10/1k p)</text>
+
+    <text x="584" y="424" class="font sub-bold" fill="#92400E">• Large Text / CSV (&gt; 480 KB / &gt; 256 URLs):</text>
+    <text x="826" y="424" class="font sub">Pure-stdlib splitter (0 Doc AI; repeats CSV header)</text>
+
+    <text x="584" y="444" class="font small" fill="#78350F">100% Google-managed SLA · VPC-SC &amp; CMEK · Zero PyMuPDF / pypdf / Pillow / openpyxl in container</text>
+  </g>
+
+  <!-- Arrow from Doc AI to Parallel Model Armor -->
+  <line x1="862" y1="456" x2="862" y2="480" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- ═══ ROW 4 RIGHT: PARALLEL MODEL ARMOR VALIDATION ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="486" width="588" height="74" rx="10" fill="#EFF6FF" stroke="#1A73E8" stroke-width="2"/>
+    <text x="862" y="510" text-anchor="middle" class="font title" fill="#174EA6">Parallel Google Model Armor Screening (HTTP/2 · Fail-Fast)</text>
+    <text x="862" y="529" text-anchor="middle" class="font sub">~35-line stdlib split: ≤ 240 KB UTF-8 &amp; ≤ 58k tok (2,048-char overlap) + 200-URL batches</text>
+    <text x="862" y="546" text-anchor="middle" class="font small" fill="#1E40AF">8 HTTP/2 streams · US/EU Template (+ optional parallel companion SDP) · Reserves ≥ 3 s window after Doc AI</text>
+  </g>
+
+  <!-- Arrows into Aggregation Bar -->
+  <path d="M 245 456 L 245 574" fill="none" stroke="#1E8E3E" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="862" y1="560" x2="862" y2="574" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- ═══ ROW 5: AGGREGATE & FAIL-CLOSED BAR ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="582" width="1112" height="58" rx="10" fill="#FEF2F2" stroke="#C5221F" stroke-width="2"/>
+    <text x="600" y="606" text-anchor="middle" class="font title" fill="#991B1B">Aggregate All Model Armor Verdicts &amp; Verify executionState (Strict Fail-Closed)</text>
+    <text x="600" y="626" text-anchor="middle" class="font sub" fill="#7F1D1D">100% of security decisions from Google Model Armor · Requires EXECUTION_SUCCESS on every unit · Zero silent fail-open</text>
+  </g>
+
+  <!-- Final Outcome Arrows -->
+  <line x1="300" y1="640" x2="300" y2="664" stroke="#1E8E3E" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="900" y1="640" x2="900" y2="664" stroke="#C5221F" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <!-- ═══ ROW 6: FINAL OUTCOMES ═══ -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="672" width="512" height="62" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8"/>
+    <text x="300" y="698" text-anchor="middle" class="font title" fill="#137333">ALLOW (HTTP 200) → Forward Payload to LLM / Agent</text>
+    <text x="300" y="718" text-anchor="middle" class="font sub" fill="#14532D">100% EXECUTION_SUCCESS &amp; NO_MATCH_FOUND · Zero persistent disk writes</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="644" y="672" width="512" height="62" rx="10" fill="#FEE2E2" stroke="#C5221F" stroke-width="1.8"/>
+    <text x="900" y="698" text-anchor="middle" class="font title" fill="#991B1B">BLOCK / QUARANTINE AT APIGEE (HTTP 403 / 413 / 503)</text>
+    <text x="900" y="718" text-anchor="middle" class="font small" fill="#7F1D1D" style="font-size:10.3px;">403: Policy Hit / Encrypted · 413/415: Image Guard · 503: Skip / &gt;30p / 429 → Async GCS Batch</text>
+  </g>
+</svg>
